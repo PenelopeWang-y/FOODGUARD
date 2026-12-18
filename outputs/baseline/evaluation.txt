@@ -1,0 +1,75 @@
+FoodGuard 食品品质诊断模型评价报告
+
+数据来源：D:\food_quality_diagnosis_stage1\food_quality_diagnosis_stage1\data\processed\minute_data.csv
+数据总量：1735
+训练集：1100
+验证集：290
+测试集：345
+
+验证集评价
+
+Accuracy: 0.9690
+Balanced Accuracy: 0.9423
+Macro-F1: 0.9423
+Weighted-F1: 0.9688
+
+分类报告：
+              precision    recall  f1-score   support
+
+         1-优       1.00      1.00      1.00        40
+         2-良       0.91      0.94      0.93        34
+        3-合格       0.87      0.84      0.85        31
+        4-变质       0.99      0.99      0.99       185
+
+    accuracy                           0.97       290
+   macro avg       0.94      0.94      0.94       290
+weighted avg       0.97      0.97      0.97       290
+
+混淆矩阵：
+[[ 40   0   0   0]
+ [  0  32   2   0]
+ [  0   3  26   2]
+ [  0   0   2 183]]
+
+测试集评价
+
+Accuracy: 0.9797
+Balanced Accuracy: 0.9696
+Macro-F1: 0.9712
+Weighted-F1: 0.9797
+
+分类报告：
+              precision    recall  f1-score   support
+
+         1-优       0.98      1.00      0.99        50
+         2-良       1.00      0.97      0.98        30
+        3-合格       0.93      0.93      0.93        40
+        4-变质       0.99      0.99      0.99       225
+
+    accuracy                           0.98       345
+   macro avg       0.97      0.97      0.97       345
+weighted avg       0.98      0.98      0.98       345
+
+混淆矩阵：
+[[ 50   0   0   0]
+ [  1  29   0   0]
+ [  0   0  37   3]
+ [  0   0   3 222]]
+
+Dummy基准模型
+Accuracy: 0.6522
+Balanced Accuracy: 0.2500
+Macro-F1: 0.1974
+
+特征重要性：
+      传感器特征      重要性
+     Mq-135 0.312599
+       Mq-4 0.147283
+       Mq-5 0.111943
+     Mq-136 0.107357
+     Mq-138 0.071432
+       Mq-2 0.067525
+Temperature 0.064802
+   Humidity 0.048443
+       Mq-3 0.035874
+     Mq-137 0.032742

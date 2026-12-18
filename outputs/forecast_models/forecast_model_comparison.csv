@@ -1,0 +1,19 @@
+﻿Horizon,Model,Split,Accuracy,Balanced Accuracy,Macro F1 (observed),Macro F1 (all 4),Test Classes,Class Coverage,Four-class Evaluation Valid,Class_1_Support,Class_2_Support,Class_3_Support,Class_4_Support,Actual Change Samples,Actual Change Rate,Predicted Change Samples,Change Detection F1,Change Detection Evaluation Valid,Evaluation Note
+10,Persistence_Baseline,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,247,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+10,Persistence_Baseline,Test,1.0,,,0.25,[4],1/4,False,0,0,0,258,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+10,RandomForest,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,247,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+10,RandomForest,Test,1.0,,,0.25,[4],1/4,False,0,0,0,258,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+10,ExtraTrees,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,247,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+10,ExtraTrees,Test,1.0,,,0.25,[4],1/4,False,0,0,0,258,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+30,Persistence_Baseline,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,224,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+30,Persistence_Baseline,Test,1.0,,,0.25,[4],1/4,False,0,0,0,255,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+30,RandomForest,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,224,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+30,RandomForest,Test,1.0,,,0.25,[4],1/4,False,0,0,0,255,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+30,ExtraTrees,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,224,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+30,ExtraTrees,Test,1.0,,,0.25,[4],1/4,False,0,0,0,255,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+60,Persistence_Baseline,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,190,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+60,Persistence_Baseline,Test,1.0,,,0.25,[4],1/4,False,0,0,0,250,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+60,RandomForest,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,190,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+60,RandomForest,Test,1.0,,,0.25,[4],1/4,False,0,0,0,250,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+60,ExtraTrees,Validation,1.0,,,0.25,[4],1/4,False,0,0,0,190,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价
+60,ExtraTrees,Test,1.0,,,0.25,[4],1/4,False,0,0,0,250,0,0.0,0,,False,仅包含类别[4]，不能评价完整四分类泛化能力；没有真实品质变化事件，变化检测指标不可评价

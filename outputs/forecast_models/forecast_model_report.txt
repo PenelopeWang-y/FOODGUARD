@@ -1,0 +1,192 @@
+
+10分钟 - RandomForest - Validation
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       247
+
+    accuracy                           1.00       247
+   macro avg       0.25      0.25      0.25       247
+weighted avg       1.00      1.00      1.00       247
+
+
+10分钟 - RandomForest - Test
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       258
+
+    accuracy                           1.00       258
+   macro avg       0.25      0.25      0.25       258
+weighted avg       1.00      1.00      1.00       258
+
+
+混淆矩阵：
+[[  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0 258]]
+
+10分钟 - ExtraTrees - Validation
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       247
+
+    accuracy                           1.00       247
+   macro avg       0.25      0.25      0.25       247
+weighted avg       1.00      1.00      1.00       247
+
+
+10分钟 - ExtraTrees - Test
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       258
+
+    accuracy                           1.00       258
+   macro avg       0.25      0.25      0.25       258
+weighted avg       1.00      1.00      1.00       258
+
+
+混淆矩阵：
+[[  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0 258]]
+
+30分钟 - RandomForest - Validation
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       224
+
+    accuracy                           1.00       224
+   macro avg       0.25      0.25      0.25       224
+weighted avg       1.00      1.00      1.00       224
+
+
+30分钟 - RandomForest - Test
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       255
+
+    accuracy                           1.00       255
+   macro avg       0.25      0.25      0.25       255
+weighted avg       1.00      1.00      1.00       255
+
+
+混淆矩阵：
+[[  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0 255]]
+
+30分钟 - ExtraTrees - Validation
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       224
+
+    accuracy                           1.00       224
+   macro avg       0.25      0.25      0.25       224
+weighted avg       1.00      1.00      1.00       224
+
+
+30分钟 - ExtraTrees - Test
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       255
+
+    accuracy                           1.00       255
+   macro avg       0.25      0.25      0.25       255
+weighted avg       1.00      1.00      1.00       255
+
+
+混淆矩阵：
+[[  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0 255]]
+
+60分钟 - RandomForest - Validation
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       190
+
+    accuracy                           1.00       190
+   macro avg       0.25      0.25      0.25       190
+weighted avg       1.00      1.00      1.00       190
+
+
+60分钟 - RandomForest - Test
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       250
+
+    accuracy                           1.00       250
+   macro avg       0.25      0.25      0.25       250
+weighted avg       1.00      1.00      1.00       250
+
+
+混淆矩阵：
+[[  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0 250]]
+
+60分钟 - ExtraTrees - Validation
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       190
+
+    accuracy                           1.00       190
+   macro avg       0.25      0.25      0.25       190
+weighted avg       1.00      1.00      1.00       190
+
+
+60分钟 - ExtraTrees - Test
+              precision    recall  f1-score   support
+
+         1-优       0.00      0.00      0.00         0
+         2-良       0.00      0.00      0.00         0
+        3-合格       0.00      0.00      0.00         0
+        4-变质       1.00      1.00      1.00       250
+
+    accuracy                           1.00       250
+   macro avg       0.25      0.25      0.25       250
+weighted avg       1.00      1.00      1.00       250
+
+
+混淆矩阵：
+[[  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0   0]
+ [  0   0   0 250]]
