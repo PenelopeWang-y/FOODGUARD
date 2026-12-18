@@ -654,9 +654,10 @@ p, label, li { color: #484943; }
 [data-testid="stCaptionContainer"] { color: var(--fg-muted); }
 /* Fixed upload dock: independent of Streamlit's collapsible sidebar state. */
 .st-key-fg_left_panel {
-  position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important;
+  /* Align the fixed upload panel below Streamlit's top toolbar. */
+  position: fixed !important; left: 0 !important; top: 3.5rem !important; bottom: 0 !important;
   z-index: 1100 !important; box-sizing: border-box !important;
-  width: 300px !important; height: 100vh !important; overflow-y: auto !important;
+  width: 300px !important; height: auto !important; overflow-y: auto !important;
   padding: 1.35rem 1.1rem 1.5rem !important;
   background: #F1ECE3 !important; border-right: 1px solid #E8E0D5 !important;
   box-shadow: 5px 0 22px rgba(58,43,29,.035) !important;
