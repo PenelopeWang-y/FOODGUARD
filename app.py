@@ -648,8 +648,13 @@ html, body, [class*="st-"], [data-testid="stMarkdownContainer"] {
 h1, h2, h3, h4 { color: #30312E; letter-spacing: -.025em; }
 p, label, li { color: #484943; }
 [data-testid="stCaptionContainer"] { color: var(--fg-muted); }
-/* Hide missing Material Symbols ligature text in environments without the icon font. */
-/* Keep Streamlit header and sidebar controls visible; do not hide Material icons globally. */
+/* Prevent missing Material Symbols fonts from exposing ligature names such as upload/double_arrow_right.
+   Keep the actual Streamlit buttons and their click targets intact. */
+[data-testid="stIconMaterial"] { font-size: 0 !important; line-height: 0 !important; }
+button[data-testid="collapsedControl"]::after {
+  content: "›"; display: inline-block; font-size: 24px; line-height: 1;
+  color: #77766F; margin-left: 2px;
+}
 
 /* Sticky top navigation: real clickable page links, not radio controls. */
 .st-key-fg_top_nav {
@@ -785,6 +790,14 @@ with st.sidebar:
     )
     st.caption("食品品质智能诊断与预测平台")
     st.divider()
+    st.markdown("### 数据输入")
+    uploaded_file = st.file_uploader(
+        "上传传感器 CSV 文件", type=["csv"], key="fg_sensor_csv",
+        help="必需字段：minutes、Temperature、Humidity、Mq-2、Mq-3、Mq-4、Mq-5、Mq-135、Mq-136、Mq-137、Mq-138。class可选。",
+    )
+    if uploaded_file is not None:
+        st.success(f"已选择：{uploaded_file.name}")
+    st.divider()
     st.caption("模型文件状态")
     st.write("诊断模型：", "已找到" if DIAG_MODEL_PATH.exists() else "未找到")
     st.write("预测模型：", "已找到" if FORECAST_MODEL_DIR.exists() else "未找到")
@@ -816,21 +829,6 @@ with st.container(key="fg_top_nav"):
             )
 current_page = st.session_state["fg_current_page"]
 
-# Persistent, visible CSV upload area on every page (not hidden inside the sidebar).
-with st.container(border=True):
-    upload_col, upload_help_col = st.columns([1.25, 2.75], vertical_alignment="center")
-    with upload_col:
-        st.markdown("### 数据输入")
-        uploaded_file = st.file_uploader(
-            "上传传感器 CSV 文件", type=["csv"], key="fg_sensor_csv_main",
-            help="必需字段：minutes、Temperature、Humidity、Mq-2、Mq-3、Mq-4、Mq-5、Mq-135、Mq-136、Mq-137、Mq-138。class可选。",
-        )
-    with upload_help_col:
-        st.markdown("**先上传传感器 CSV，再使用下方功能页面。**")
-        st.caption("支持牛肉品质四分类数据。必需字段：minutes、Temperature、Humidity 和 8 路 MQ 传感器；class 标签可选。上传后，数据总览、品质诊断、未来预测、可解释分析和结果中心将共用这份数据。")
-        if uploaded_file is not None:
-            st.success(f"已选择文件：{uploaded_file.name}")
-
 # Sticky navigation + magnetic homepage CTA + local-page scrollspy. No remote assets.
 components.html("""
 <script>
@@ -838,6 +836,15 @@ components.html("""
   const doc = window.parent.document;
   const win = window.parent;
   const attach = () => {
+    // Streamlit may remember a previously collapsed sidebar in the browser.
+    // Re-open it once so the CSV uploader is immediately visible to visitors.
+    const sidebar = doc.querySelector('[data-testid="stSidebar"]');
+    const collapsedToggle = doc.querySelector('button[data-testid="collapsedControl"]');
+    if (sidebar && sidebar.getAttribute('aria-expanded') === 'false' &&
+        collapsedToggle && !doc.documentElement.dataset.fgSidebarOpened) {
+      doc.documentElement.dataset.fgSidebarOpened = '1';
+      collapsedToggle.click();
+    }
     const nav = doc.querySelector('.st-key-fg_top_nav');
     if (nav && !nav.dataset.fgStickyBound) {
       nav.dataset.fgStickyBound = '1';
@@ -1016,7 +1023,7 @@ if current_page == "首页":
 elif current_page == "数据总览":
     render_page_heading("DATA WORKSPACE", "数据总览与质量审计", "查看上传数据的时间完整性、传感器质量、统计特征与分钟级趋势。")
     if uploaded_file is None:
-        st.info("请先在页面顶部上传传感器 CSV 文件。")
+        st.info("请先从左侧边栏上传传感器 CSV 文件。")
     elif data_error:
         st.error(f"数据读取或处理失败：{data_error}")
     else:
