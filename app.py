@@ -649,7 +649,7 @@ h1, h2, h3, h4 { color: #30312E; letter-spacing: -.025em; }
 p, label, li { color: #484943; }
 [data-testid="stCaptionContainer"] { color: var(--fg-muted); }
 /* Hide missing Material Symbols ligature text in environments without the icon font. */
-[data-testid="stIconMaterial"] { display: none !important; }
+/* Keep Streamlit header and sidebar controls visible; do not hide Material icons globally. */
 
 /* Sticky top navigation: real clickable page links, not radio controls. */
 .st-key-fg_top_nav {
@@ -785,12 +785,6 @@ with st.sidebar:
     )
     st.caption("食品品质智能诊断与预测平台")
     st.divider()
-    st.markdown("### 数据输入")
-    uploaded_file = st.file_uploader(
-        "上传传感器 CSV 文件", type=["csv"], key="fg_sensor_csv",
-        help="必需字段：minutes、Temperature、Humidity、Mq-2、Mq-3、Mq-4、Mq-5、Mq-135、Mq-136、Mq-137、Mq-138。class可选。",
-    )
-    st.divider()
     st.caption("模型文件状态")
     st.write("诊断模型：", "已找到" if DIAG_MODEL_PATH.exists() else "未找到")
     st.write("预测模型：", "已找到" if FORECAST_MODEL_DIR.exists() else "未找到")
@@ -821,6 +815,21 @@ with st.container(key="fg_top_nav"):
                 args=(page_name,),
             )
 current_page = st.session_state["fg_current_page"]
+
+# Persistent, visible CSV upload area on every page (not hidden inside the sidebar).
+with st.container(border=True):
+    upload_col, upload_help_col = st.columns([1.25, 2.75], vertical_alignment="center")
+    with upload_col:
+        st.markdown("### 数据输入")
+        uploaded_file = st.file_uploader(
+            "上传传感器 CSV 文件", type=["csv"], key="fg_sensor_csv_main",
+            help="必需字段：minutes、Temperature、Humidity、Mq-2、Mq-3、Mq-4、Mq-5、Mq-135、Mq-136、Mq-137、Mq-138。class可选。",
+        )
+    with upload_help_col:
+        st.markdown("**先上传传感器 CSV，再使用下方功能页面。**")
+        st.caption("支持牛肉品质四分类数据。必需字段：minutes、Temperature、Humidity 和 8 路 MQ 传感器；class 标签可选。上传后，数据总览、品质诊断、未来预测、可解释分析和结果中心将共用这份数据。")
+        if uploaded_file is not None:
+            st.success(f"已选择文件：{uploaded_file.name}")
 
 # Sticky navigation + magnetic homepage CTA + local-page scrollspy. No remote assets.
 components.html("""
@@ -1007,7 +1016,7 @@ if current_page == "首页":
 elif current_page == "数据总览":
     render_page_heading("DATA WORKSPACE", "数据总览与质量审计", "查看上传数据的时间完整性、传感器质量、统计特征与分钟级趋势。")
     if uploaded_file is None:
-        st.info("请先从左侧上传传感器CSV文件。")
+        st.info("请先在页面顶部上传传感器 CSV 文件。")
     elif data_error:
         st.error(f"数据读取或处理失败：{data_error}")
     else:
@@ -1097,7 +1106,7 @@ elif current_page == "数据总览":
 elif current_page == "品质诊断":
     render_page_heading("QUALITY DIAGNOSIS", "当前食品品质诊断", "调用已训练的分钟级四分类模型，输出最新品质类别、模型得分与传感器特征重要性。")
     if uploaded_file is None:
-        st.info("请先从左侧上传传感器CSV文件。")
+        st.info("请先在页面顶部上传传感器 CSV 文件。")
     elif data_error:
         st.error(f"数据读取或处理失败：{data_error}")
     else:
@@ -1135,7 +1144,7 @@ elif current_page == "品质诊断":
 elif current_page == "未来预测":
     render_page_heading("FUTURE FORECAST", "未来10 / 30 / 60分钟品质预测", "基于最近10个连续分钟的传感器历史特征，调用已训练模型预测未来品质类别。")
     if uploaded_file is None:
-        st.info("请先从左侧上传传感器CSV文件。")
+        st.info("请先在页面顶部上传传感器 CSV 文件。")
     elif data_error:
         st.error(f"数据读取或处理失败：{data_error}")
     else:
@@ -1185,7 +1194,7 @@ elif current_page == "未来预测":
 elif current_page == "可解释分析":
     render_page_heading("EXPLAINABLE ANALYSIS", "可解释分析与规则溯源", "粗糙集、故障树和图论作为研究性解释工具，辅助理解传感器状态与潜在根因。")
     if uploaded_file is None:
-        st.info("请先从左侧上传传感器CSV文件。")
+        st.info("请先在页面顶部上传传感器 CSV 文件。")
     elif data_error:
         st.error(f"数据读取或处理失败：{data_error}")
     else:
@@ -1439,7 +1448,7 @@ elif current_page == "模型评估":
 elif current_page == "结果中心":
     render_page_heading("RESULTS CENTER", "结果中心与报告导出", "汇总本次上传数据的品质诊断和未来预测结果，并导出CSV与完整文本报告。")
     if uploaded_file is None:
-        st.info("请先从左侧上传传感器CSV文件。")
+        st.info("请先在页面顶部上传传感器 CSV 文件。")
     elif data_error:
         st.error(f"数据读取或处理失败：{data_error}")
     else:
