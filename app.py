@@ -651,9 +651,21 @@ p, label, li { color: #484943; }
 /* Prevent missing Material Symbols fonts from exposing ligature names such as upload/double_arrow_right.
    Keep the actual Streamlit buttons and their click targets intact. */
 [data-testid="stIconMaterial"] { font-size: 0 !important; line-height: 0 !important; }
-button[data-testid="collapsedControl"]::after {
-  content: "›"; display: inline-block; font-size: 24px; line-height: 1;
-  color: #77766F; margin-left: 2px;
+button[data-testid="stSidebarCollapsedControl"],
+button[data-testid="collapsedControl"],
+button[data-testid="stSidebarCollapseButton"] {
+  position: fixed !important; left: 10px !important; top: 98px !important;
+  z-index: 10001 !important; width: 42px !important; height: 42px !important;
+  min-width: 42px !important; border: 1px solid #E2D3C3 !important;
+  border-radius: 12px !important; background: #FFFEFB !important;
+  box-shadow: 0 3px 12px rgba(70,55,35,.10) !important;
+  opacity: 1 !important; visibility: visible !important;
+}
+button[data-testid="stSidebarCollapsedControl"]::after,
+button[data-testid="collapsedControl"]::after,
+button[data-testid="stSidebarCollapseButton"]::after {
+  content: "› 展开上传"; color: #A85E37; font-size: 13px;
+  font-weight: 700; white-space: nowrap; padding: 0 8px;
 }
 
 /* Sticky top navigation: real clickable page links, not radio controls. */
@@ -836,12 +848,20 @@ components.html("""
   const doc = window.parent.document;
   const win = window.parent;
   const attach = () => {
-    // Streamlit may remember a previously collapsed sidebar in the browser.
-    // Re-open it once so the CSV uploader is immediately visible to visitors.
+    // Force the native Streamlit sidebar open if the browser remembered it collapsed.
+    // Keep a visible "展开上传" handle as a fallback if Streamlit changes its DOM.
     const sidebar = doc.querySelector('[data-testid="stSidebar"]');
-    const collapsedToggle = doc.querySelector('button[data-testid="collapsedControl"]');
-    if (sidebar && sidebar.getAttribute('aria-expanded') === 'false' &&
-        collapsedToggle && !doc.documentElement.dataset.fgSidebarOpened) {
+    const collapsedToggle = doc.querySelector(
+      'button[data-testid="stSidebarCollapsedControl"],' +
+      'button[data-testid="collapsedControl"],' +
+      'button[data-testid="stSidebarCollapseButton"],' +
+      'button[aria-label="Open sidebar"], button[title="Open sidebar"]'
+    );
+    const sidebarWidth = sidebar ? sidebar.getBoundingClientRect().width : 0;
+    const isCollapsed = sidebar && (
+      sidebar.getAttribute('aria-expanded') === 'false' || sidebarWidth < 80
+    );
+    if (isCollapsed && collapsedToggle && !doc.documentElement.dataset.fgSidebarOpened) {
       doc.documentElement.dataset.fgSidebarOpened = '1';
       collapsedToggle.click();
     }
