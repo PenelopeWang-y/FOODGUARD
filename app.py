@@ -78,6 +78,10 @@ html, body, [class*="st-"], [data-testid="stMarkdownContainer"] {
 h1, h2, h3, h4 { color: #30312E; letter-spacing: -.025em; }
 p, label, li { color: #484943; }
 [data-testid="stCaptionContainer"] { color: var(--fg-muted); }
+/* Hide the icon ligature fallback text while keeping the upload button label. */
+.st-key-fg_left_panel [data-testid="stIconMaterial"] {
+  font-size: 0 !important; line-height: 0 !important;
+}
 
 /* Hero */
 .fg-hero {
@@ -667,17 +671,28 @@ p, label, li { color: #484943; }
   margin-left: 300px !important; margin-right: 24px !important;
   padding-left: 24px !important; padding-right: 24px !important;
 }
-@media (max-width: 900px) {
-  .st-key-fg_left_panel {
-    position: relative !important; left: auto !important; top: auto !important; bottom: auto !important;
-    width: auto !important; height: auto !important; max-height: none !important;
-    margin: 0 0 1rem !important; border-right: 0 !important;
-    border-bottom: 1px solid #E8E0D5 !important; box-shadow: none !important;
-  }
-  [data-testid="stMainBlockContainer"] {
+/* On compact browser windows, move the upload panel above the content.
+   Use a generous breakpoint because browser zoom changes the CSS viewport width. */
+@media screen and (max-width: 1200px) {
+  html body .st-key-fg_left_panel {
+    position: relative !important; inset: auto !important; left: auto !important;
+    top: auto !important; bottom: auto !important; z-index: 1 !important;
+    display: block !important; box-sizing: border-box !important;
     width: 100% !important; max-width: 100% !important;
-    margin: 0 auto !important; padding-left: 1rem !important; padding-right: 1rem !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 0 1rem !important; padding: 1rem 1.1rem !important;
+    border-right: 0 !important; border-bottom: 1px solid #E8E0D5 !important;
+    box-shadow: none !important; overflow: visible !important;
   }
+  html body [data-testid="stMainBlockContainer"] {
+    position: relative !important; box-sizing: border-box !important;
+    width: 100% !important; max-width: 100% !important;
+    margin: 0 auto !important; padding: 1rem !important;
+  }
+}
+@media screen and (max-width: 600px) {
+  html body .st-key-fg_left_panel { padding: .75rem !important; }
+  html body .st-key-fg_left_panel [data-testid="stFileUploader"] { padding: .35rem !important; }
 }
 
 /* Sticky top navigation: real clickable page links, not radio controls. */
