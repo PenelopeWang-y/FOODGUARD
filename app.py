@@ -648,24 +648,36 @@ html, body, [class*="st-"], [data-testid="stMarkdownContainer"] {
 h1, h2, h3, h4 { color: #30312E; letter-spacing: -.025em; }
 p, label, li { color: #484943; }
 [data-testid="stCaptionContainer"] { color: var(--fg-muted); }
-/* Prevent missing Material Symbols fonts from exposing ligature names such as upload/double_arrow_right.
-   Keep the actual Streamlit buttons and their click targets intact. */
-[data-testid="stIconMaterial"] { font-size: 0 !important; line-height: 0 !important; }
-button[data-testid="stSidebarCollapsedControl"],
-button[data-testid="collapsedControl"],
-button[data-testid="stSidebarCollapseButton"] {
-  position: fixed !important; left: 10px !important; top: 98px !important;
-  z-index: 10001 !important; width: 42px !important; height: 42px !important;
-  min-width: 42px !important; border: 1px solid #E2D3C3 !important;
-  border-radius: 12px !important; background: #FFFEFB !important;
-  box-shadow: 0 3px 12px rgba(70,55,35,.10) !important;
-  opacity: 1 !important; visibility: visible !important;
+/* Fixed upload dock: independent of Streamlit's collapsible sidebar state. */
+.st-key-fg_left_panel {
+  position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important;
+  z-index: 1100 !important; box-sizing: border-box !important;
+  width: 300px !important; height: 100vh !important; overflow-y: auto !important;
+  padding: 1.35rem 1.1rem 1.5rem !important;
+  background: #F1ECE3 !important; border-right: 1px solid #E8E0D5 !important;
+  box-shadow: 5px 0 22px rgba(58,43,29,.035) !important;
 }
-button[data-testid="stSidebarCollapsedControl"]::after,
-button[data-testid="collapsedControl"]::after,
-button[data-testid="stSidebarCollapseButton"]::after {
-  content: "› 展开上传"; color: #A85E37; font-size: 13px;
-  font-weight: 700; white-space: nowrap; padding: 0 8px;
+.st-key-fg_left_panel [data-testid="stVerticalBlock"] { gap: .75rem; }
+.st-key-fg_left_panel [data-testid="stFileUploader"] {
+  border: 1px dashed #D9B99F; border-radius: 13px; padding: .55rem;
+  background: rgba(255,254,251,.72);
+}
+[data-testid="stMainBlockContainer"] {
+  width: calc(100vw - 340px) !important; max-width: calc(100vw - 340px) !important;
+  margin-left: 300px !important; margin-right: 24px !important;
+  padding-left: 24px !important; padding-right: 24px !important;
+}
+@media (max-width: 900px) {
+  .st-key-fg_left_panel {
+    position: relative !important; left: auto !important; top: auto !important; bottom: auto !important;
+    width: auto !important; height: auto !important; max-height: none !important;
+    margin: 0 0 1rem !important; border-right: 0 !important;
+    border-bottom: 1px solid #E8E0D5 !important; box-shadow: none !important;
+  }
+  [data-testid="stMainBlockContainer"] {
+    width: 100% !important; max-width: 100% !important;
+    margin: 0 auto !important; padding-left: 1rem !important; padding-right: 1rem !important;
+  }
 }
 
 /* Sticky top navigation: real clickable page links, not radio controls. */
@@ -791,12 +803,13 @@ hr { border-color: var(--fg-border); }
 </style>
 """, unsafe_allow_html=True)
 
-# Sidebar is persistent across all pages; uploaded data is shared by every module.
-with st.sidebar:
+# Persistent left upload panel. It is rendered in the main page rather than
+# Streamlit's collapsible sidebar, so visitors always see the CSV uploader.
+with st.container(key="fg_left_panel"):
     st.markdown(
-        """<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 0 4px;">
+        """<div style="display:flex; align-items:center; gap:10px; padding:8px 0 4px;">
         <span aria-hidden="true" style="font-size:42px; line-height:1.1;">🥩</span>
-        <span style="font-size:clamp(26px, 2.4vw, 34px); font-weight:800; letter-spacing:-1px; line-height:1.15; color:#292820;">FoodGuard</span>
+        <span style="font-size:30px; font-weight:800; letter-spacing:-1px; line-height:1.15; color:#292820;">FoodGuard</span>
         </div>""",
         unsafe_allow_html=True,
     )
@@ -848,23 +861,7 @@ components.html("""
   const doc = window.parent.document;
   const win = window.parent;
   const attach = () => {
-    // Force the native Streamlit sidebar open if the browser remembered it collapsed.
-    // Keep a visible "展开上传" handle as a fallback if Streamlit changes its DOM.
-    const sidebar = doc.querySelector('[data-testid="stSidebar"]');
-    const collapsedToggle = doc.querySelector(
-      'button[data-testid="stSidebarCollapsedControl"],' +
-      'button[data-testid="collapsedControl"],' +
-      'button[data-testid="stSidebarCollapseButton"],' +
-      'button[aria-label="Open sidebar"], button[title="Open sidebar"]'
-    );
-    const sidebarWidth = sidebar ? sidebar.getBoundingClientRect().width : 0;
-    const isCollapsed = sidebar && (
-      sidebar.getAttribute('aria-expanded') === 'false' || sidebarWidth < 80
-    );
-    if (isCollapsed && collapsedToggle && !doc.documentElement.dataset.fgSidebarOpened) {
-      doc.documentElement.dataset.fgSidebarOpened = '1';
-      collapsedToggle.click();
-    }
+    // Upload panel is part of the main document and no longer depends on sidebar JS.
     const nav = doc.querySelector('.st-key-fg_top_nav');
     if (nav && !nav.dataset.fgStickyBound) {
       nav.dataset.fgStickyBound = '1';
